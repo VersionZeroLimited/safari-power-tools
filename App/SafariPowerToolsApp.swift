@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct ConsentChoiceApp: App {
+struct SafariPowerToolsApp: App {
     var body: some Scene {
         WindowGroup {
             NavigationStack {
@@ -12,15 +12,15 @@ struct ConsentChoiceApp: App {
                         } else {
                             Label("Open Settings → Safari → Extensions.", systemImage: "gear")
                         }
-                        Label("Turn on Consent Choice and grant access to the websites you want it to handle.", systemImage: "puzzlepiece.extension")
+                        Label("Turn on Safari Power Tools and grant access to the websites you want it to handle.", systemImage: "puzzlepiece.extension")
                     }
 
-                    Section("Choose what to allow") {
-                        Text("In Safari, open the page menu and tap Consent Choice. Optional purposes are off by default.")
-                        Text("Your preferences are stored on this device. Consent Choice uses rules bundled with the app.")
+                    Section("Use your tools") {
+                        Text("In Safari, open the page menu and tap Safari Power Tools.")
+                        Text("Cookie preferences and saved links are stored on this device.")
                     }
                 }
-                .navigationTitle("Consent Choice")
+                .navigationTitle("Safari Power Tools")
             }
         }
     }

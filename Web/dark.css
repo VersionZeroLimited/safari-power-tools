@@ -1,0 +1,19 @@
+html[data-spt-dark="enabled"] {
+  background: #fff !important;
+  filter: invert(.91) hue-rotate(180deg) !important;
+}
+
+html[data-spt-dark="enabled"] :is(img, video, canvas, svg, iframe, safari-power-video) {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-spt-dark="system"] {
+    background: #fff !important;
+    filter: invert(.91) hue-rotate(180deg) !important;
+  }
+
+  html[data-spt-dark="system"] :is(img, video, canvas, svg, iframe, safari-power-video) {
+    filter: invert(1) hue-rotate(180deg) !important;
+  }
+}

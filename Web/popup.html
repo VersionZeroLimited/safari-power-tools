@@ -3,19 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Consent Choice</title>
+  <title>Safari Power Tools</title>
   <link rel="stylesheet" href="popup.css">
   <script src="popup.js" defer></script>
 </head>
 <body>
   <main>
-    <h1>Cookie preferences</h1>
-    <p>Choose what to allow on supported websites.</p>
-    <form id="preferences">
-      <fieldset aria-label="Optional cookie purposes" disabled></fieldset>
-      <button disabled>Save preferences</button>
-    </form>
-    <p id="status" role="status"></p>
+    <header><h1>Safari Power Tools</h1></header>
+
+    <details open>
+      <summary>Privacy &amp; appearance</summary>
+      <section class="tools">
+        <div class="setting">
+          <label for="blocking">Block ads &amp; trackers</label>
+          <input id="blocking" type="checkbox" role="switch" aria-describedby="blocking-status" disabled>
+        </div>
+        <p id="blocking-status" role="status"></p>
+        <div class="setting">
+          <label for="dark-mode">Darken pages</label>
+          <select id="dark-mode" aria-describedby="dark-status" disabled>
+            <option value="off">Off</option>
+            <option value="system">Follow system</option>
+            <option value="enabled">Always</option>
+          </select>
+        </div>
+        <p id="dark-status" role="status"></p>
+        <details class="consent">
+          <summary>Cookie preferences</summary>
+          <p class="hint">Choose which optional purposes to allow on supported sites.</p>
+          <form id="preferences">
+            <fieldset aria-label="Optional cookie purposes" disabled></fieldset>
+            <button disabled>Save preferences</button>
+          </form>
+          <p id="consent-status" role="status"></p>
+        </details>
+      </section>
+    </details>
+
+    <details>
+      <summary>Current page</summary>
+      <section class="tools">
+        <div class="actions">
+          <button id="copy-link" type="button">Copy clean link</button>
+          <button id="video" type="button">Video controls</button>
+          <button id="inspect" type="button">Inspect page</button>
+          <button id="reload" type="button">Reload tab</button>
+        </div>
+        <input id="clean-link" aria-label="Clean link" readonly hidden>
+        <p id="page-status" role="status"></p>
+        <dl id="page-info" hidden></dl>
+      </section>
+    </details>
+
+    <details>
+      <summary>Search &amp; maps</summary>
+      <section class="tools">
+        <form id="search">
+          <label for="query">Search the web</label>
+          <input id="query" type="search" placeholder="Search terms" required>
+          <div class="actions">
+            <select id="engine" aria-label="Search engine">
+              <option value="google">Google</option>
+              <option value="duckduckgo">DuckDuckGo</option>
+              <option value="bing">Bing</option>
+              <option value="wikipedia">Wikipedia</option>
+              <option value="youtube">YouTube</option>
+            </select>
+            <button>Search</button>
+          </div>
+        </form>
+        <form id="maps">
+          <label for="place">Open in Apple Maps</label>
+          <input id="place" placeholder="Place, address, or Google Maps URL" required>
+          <button>Open Maps</button>
+        </form>
+        <p id="navigation-status" role="status"></p>
+      </section>
+    </details>
+
+    <details id="reading">
+      <summary>Read later</summary>
+      <section class="tools">
+        <button id="save-page" type="button">Save current page</button>
+        <p id="reading-status" role="status"></p>
+        <ul id="saved-pages"></ul>
+      </section>
+    </details>
+
+    <details>
+      <summary>Tabs</summary>
+      <section class="tools">
+        <p class="hint">Reload the tabs Safari exposes in the current window.</p>
+        <button id="reload-all" type="button">Reload all tabs</button>
+        <p id="tabs-status" role="status"></p>
+      </section>
+    </details>
   </main>
 </body>
 </html>

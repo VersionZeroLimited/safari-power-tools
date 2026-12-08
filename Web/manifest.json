@@ -1,19 +1,43 @@
 {
   "manifest_version": 3,
-  "name": "Consent Choice",
-  "description": "Apply your cookie choices to supported consent banners.",
-  "version": "0.1.0",
-  "permissions": ["storage"],
-  "host_permissions": ["http://*/*", "https://*/*"],
+  "name": "Safari Power Tools",
+  "description": "Cookie consent, privacy tools, and shortcuts for browsing in Safari.",
+  "version": "0.2.0",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
   "action": {
-    "default_title": "Consent Choice",
+    "default_title": "Safari Power Tools",
     "default_popup": "popup.html"
   },
   "content_scripts": [
     {
-      "matches": ["http://*/*", "https://*/*"],
-      "js": ["content.js"],
-      "run_at": "document_idle"
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "css": [
+        "dark.css"
+      ]
     }
-  ]
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ads_trackers",
+        "enabled": false,
+        "path": "blocking-rules.json"
+      }
+    ]
+  }
 }
