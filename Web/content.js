@@ -1,3 +1,4 @@
+import { rejectOptionalCookies } from "./reject-banner.js";
 import ConsentEngine from "./vendor/ConsentEngine.js";
 import { readPreferences } from "./preferences.js";
 import { showVideoControls } from "./video.js";
@@ -12,6 +13,7 @@ function setDarkMode(value) {
 
 async function applyConsent() {
   const preferences = await readPreferences();
+  rejectOptionalCookies(preferences);
   ConsentEngine.topFrameUrl = location.host;
   ConsentEngine.debugValues = { skipHideMethod: true };
   ConsentEngine.generalSettings = {};

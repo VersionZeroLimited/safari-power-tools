@@ -48,12 +48,15 @@ export function searchLink(engine, query) {
 
 function appleMapsQuery(value) {
   const url = webURL(value);
-  if (!url) return value.trim();
+  if (!url) return /^\w[\w+.-]*:\/\//.test(value.trim()) ? "" : value.trim();
 
   const isGoogleMaps = /^(www\.|maps\.)?google\.(com|co\.uk|de|fr|ca|com\.au|co\.jp)$/.test(url.hostname)
     && (url.hostname.startsWith("maps.") || /^\/maps(?:\/|$)/.test(url.pathname));
   if (!isGoogleMaps) return "";
 
+  if (/^\/maps\/dir(?:\/|$)/.test(url.pathname)) {
+    return url.searchParams.get("destination")?.trim() || "";
+  }
   const query = url.searchParams.get("query") || url.searchParams.get("q");
   if (query?.trim()) return query.trim();
   const place = url.pathname.match(/\/maps\/(?:place|search)\/([^/]+)/)?.[1];
@@ -72,6 +75,8 @@ export function mapsLink(value) {
   if (!query) return null;
   const url = new URL("https://maps.apple.com/");
   if (/^-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?$/.test(query)) {
+    const [latitude, longitude] = query.split(",").map(Number);
+    if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) return null;
     url.searchParams.set("ll", query.replaceAll(/\s/g, ""));
     url.searchParams.set("q", "Dropped Pin");
   } else {

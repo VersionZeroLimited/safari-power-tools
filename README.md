@@ -1,3 +1,5 @@
+<img src="Web/icon-128.png" alt="" width="80">
+
 # Safari Power Tools
 
 One Safari extension for iPhone and iPad, running on iOS and iPadOS 17 or later. Open **Safari Power Tools** from Safari’s page menu.
@@ -37,7 +39,7 @@ On iOS 18 and later, open **Settings → Apps → Safari → Extensions → Safa
 
 The extension stores preferences and saved links locally. It bundles the blocking and consent rules and has no analytics or backend. Explicit searches, map lookups, and links you open go to the service or site you choose. Safari’s website access lets the extension read and interact with a page for its on-page features.
 
-Cookie consent covers selected top-level banners from Cookiebot, Didomi, OneTrust, Osano, Quantcast, and Usercentrics. Banners implemented exclusively inside iframes are outside current coverage. Rule updates ship with app builds.
+Cookie consent covers selected top-level banners from Cookiebot, Didomi, OneTrust, Osano, Quantcast, and Usercentrics. When all optional purposes are off, it also presses the explicit reject button on supported CookieYes and CIVIC CookieControl v10 banners. Banners implemented exclusively inside iframes are outside current coverage. Rule updates ship with app builds.
 
 ## Attribution
 

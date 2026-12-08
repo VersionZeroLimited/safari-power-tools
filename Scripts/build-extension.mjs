@@ -23,7 +23,7 @@ await Promise.all([
     outdir: output,
     target: "safari17",
   }),
-  ...["manifest.json", "popup.html", "popup.css", "dark.css", "blocking-rules.json"].map((file) =>
+  ...["manifest.json", "popup.html", "popup.css", "dark.css", "blocking-rules.json", "icon-48.png", "icon-96.png", "icon-128.png", "toolbar-32.png", "toolbar-64.png"].map((file) =>
     cp(`Web/${file}`, `${output}/${file}`),
   ),
   cp("Web/vendor/LICENSE", `${output}/Consent-O-Matic-LICENSE.txt`),
