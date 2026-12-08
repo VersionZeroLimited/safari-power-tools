@@ -1,0 +1,11 @@
+{
+  "name": "consent-choice-ios",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node Scripts/build-extension.mjs && xcodegen generate"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1"
+  }
+}

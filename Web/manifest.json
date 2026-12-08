@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Consent Choice",
+  "description": "Apply your cookie choices to supported consent banners.",
+  "version": "0.1.0",
+  "permissions": ["storage"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_title": "Consent Choice",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
