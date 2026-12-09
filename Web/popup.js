@@ -11,7 +11,7 @@ async function activeTab() {
 }
 
 function onAction(id, event, status, handler) {
-  get(id).addEventListener(event, async (e) => {
+  get(id)?.addEventListener(event, async (e) => {
     e.preventDefault();
     const button = e.submitter || (e.currentTarget.matches("button") ? e.currentTarget : null);
     if (button) button.disabled = true;
@@ -235,5 +235,7 @@ onAction("save-page", "click", "reading-status", async () => {
 loadConsent().catch(() => report("consent-status", "Couldn’t load cookie preferences."));
 loadDarkMode().catch(() => report("dark-status", "Couldn’t load appearance settings."));
 loadBlocking().catch(() => report("blocking-status", "Content blocking is unavailable."));
-loadPageLinks().catch(() => { get("copy-link").disabled = true; });
-renderSavedPages().catch(() => report("reading-status", "Couldn’t load saved pages."));
+if (savedPages) {
+  loadPageLinks().catch(() => { get("copy-link").disabled = true; });
+  renderSavedPages().catch(() => report("reading-status", "Couldn’t load saved pages."));
+}

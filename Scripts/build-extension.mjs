@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, readFile } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { build } from "esbuild";
 
 const ruleFolder = new URL("../Web/vendor/rules/", import.meta.url);
@@ -28,3 +28,8 @@ await Promise.all([
   ),
   cp("Web/vendor/LICENSE", `${output}/Consent-O-Matic-LICENSE.txt`),
 ]);
+
+// Safari opens this page from its extension settings. Reuse the popup controls.
+const popup = await readFile("Web/popup.html", "utf8");
+const settings = popup.slice(0, popup.indexOf("<!-- Page tools -->")) + "</main></body></html>";
+await writeFile(`${output}/settings.html`, settings);

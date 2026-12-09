@@ -1,22 +1,38 @@
+import SafariServices
 import SwiftUI
 
 @main
 struct SafariPowerToolsApp: App {
+    @State private var showSettingsPath = false
+
     var body: some Scene {
         WindowGroup {
             NavigationStack {
                 List {
-                    Section("Set up Safari") {
-                        if #available(iOS 18.0, *) {
-                            Label("Open Settings → Apps → Safari → Extensions.", systemImage: "gear")
+                    Section("Extension settings") {
+                        if #available(iOS 26.2, *) {
+                            Button("Open Safari extension settings") {
+                                Task {
+                                    do {
+                                        let identifier = Bundle.main.bundleIdentifier! + ".extension"
+                                        try await SFSafariSettings.openExtensionsSettings(forIdentifiers: [identifier])
+                                    } catch {
+                                        showSettingsPath = true
+                                    }
+                                }
+                            }
+                            if showSettingsPath {
+                                Text("Open Settings → Apps → Safari → Extensions → Safari Power Tools.")
+                            }
+                        } else if #available(iOS 18.0, *) {
+                            Text("Open Settings → Apps → Safari → Extensions → Safari Power Tools.")
                         } else {
-                            Label("Open Settings → Safari → Extensions.", systemImage: "gear")
+                            Text("Open Settings → Safari → Extensions → Safari Power Tools.")
                         }
-                        Label("Turn on Safari Power Tools and grant access to the websites you want it to handle.", systemImage: "puzzlepiece.extension")
+                        Text("Turn on the extension and allow website access. Tap Settings for cookie preferences, ad blocking, and dark mode.")
                     }
-
-                    Section("Use your tools") {
-                        Text("In Safari, open the page menu and tap Safari Power Tools.")
+                    Section("While browsing") {
+                        Text("On a website, tap the page menu just left of the address, then tap Safari Power Tools. The ad blocker switch is under Privacy & appearance.")
                         Text("Cookie preferences and saved links are stored on this device.")
                     }
                 }
